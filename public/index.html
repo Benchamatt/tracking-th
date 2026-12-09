@@ -15,27 +15,28 @@
 </style></head><body><div class="artwork" aria-hidden="true"></div><header class="hero"><div class="hero-content"><div class="heading"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 22 3l18 9v12M4 12v23l18 10 7-4M4 12l18 10 18-10M22 22v23M13 8l18 10"/><circle cx="34" cy="30" r="8"/><path d="m40 36 6 6"/></svg><div><h1>ติดตามสถานะพัสดุ</h1><p>ตรวจสอบสถานะพัสดุระหว่างประเทศกับ Weiming Express</p></div></div><form class="search" id="form"><label for="no">หมายเลขพัสดุ (Tracking Number)</label><div class="search-row"><input id="no" name="no" placeholder="กรอกหมายเลขพัสดุของคุณ...." autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required><button class="primary" id="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>ค้นหาพัสดุ</button></div><p class="hint">กรุณากรอกหมายเลขพัสดุทีละ 1 หมายเลข</p></form></div></header><main class="wrap"><button type="button" id="demoBtn" class="demo" hidden>ทดลองดูผลการค้นหา (ข้อมูลตัวอย่าง)</button><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section class="panel" id="result" hidden aria-label="ผลการค้นหา"><div class="panel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1" fill="white"/><path d="M8 11h8M8 15h8M8 18h5"/></svg>ผลการค้นหา</h2><span>1 รายการ</span></div><div class="panel-body"><p id="demoTag" class="demo-tag" hidden>ข้อมูลตัวอย่างสำหรับทดสอบหน้าจอ ไม่ใช่สถานะพัสดุจริง</p><div class="overview"><div class="overview-id"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><div class="number" id="number" aria-label="หมายเลขพัสดุ"></div></div><div class="overview-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>วันที่อัปเดตล่าสุด</span><span class="date" id="date"></span></div></div><ol class="steps" id="steps" aria-label="ขั้นตอนการจัดส่ง"></ol><h3 class="history-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 8h8M9 12h8M9 16h8M6 8h.01M6 12h.01M6 16h.01"/></svg>ประวัติการขนส่ง</h3><div class="history-table"><table aria-label="ประวัติการขนส่ง"><thead><tr><th scope="col">วันที่และเวลา</th><th scope="col">สถานะ</th></tr></thead><tbody id="groups"></tbody></table></div></div></section></main><script>
 
 const STATUS_MAP = [
-  { zh: "順利送達", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
-  { zh: "簽收人：已簽收", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
-  { zh: "簽收", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
-  { zh: "配送中", th: "อยู่ระหว่างจัดส่ง" },
-  { zh: "已集貨", th: "พัสดุอยู่ศูนย์คัดแยกพัสดุ" },
-  { zh: "出倉處理", th: "กำลังดำเนินการนำสินค้าออกจากคลัง" },
-  { zh: "連線收單建檔", th: "ระบบศุลกากรรับและบันทึกข้อมูลเรียบร้อยแล้ว" },
+  // คลังสินค้าต้นทาง
+  { zh: "您已下單成功", th: "สร้างออเดอร์การจัดส่งเรียบร้อย" },
+  { zh: "Order", th: "สร้างออเดอร์การจัดส่งเรียบร้อย" },
+  { zh: "您的貨物已準備集運倉出倉", th: "พัสดุอยู่ระหว่างเตรียมออกจากคลังสินค้า" },
+  { zh: "您的貨物已裝車前往機場", th: "พัสดุอยู่ระหว่างการขนส่งไปยังสนามบิน" },
+  // ศุลกากรประเทศปลายทาง
+  { zh: "貨物已抵達目的地國家", th: "พัสดุออกจากประเทศไทยแล้ว กรุณาเข้าแอป EZ WAY ในวันถัดไปเพื่อยืนยันการนำเข้า หากไม่มีรายการให้ยืนยัน กรุณาติดต่อเจ้าหน้าที่" },
   { zh: "您的貨物遇到海關預先委任隨機抽查", th: "กรุณาเข้าแอป EZ WAY และกดยืนยันการนำเข้าพัสดุ เพื่อให้พัสดุสามารถเข้าสู่ขั้นตอนการเดินพิธีการต่อไป" },
   { zh: "由於海關系統查無此包裹申報人資料", th: "กรุณาเข้าแอป EZ WAY และกดยืนยันการนำเข้าพัสดุ เพื่อให้พัสดุสามารถเข้าสู่ขั้นตอนการเดินพิธีการต่อไป" },
   { zh: "不受理不可補正之錯單", th: "ข้อมูลที่ใช้เดินพิธีการไม่สอดคล้องกัน โปรดติดต่อเจ้าหน้าที่" },
-  { zh: "您的貨物已裝車前往機場",
-  th: "พัสดุออกจากประเทศไทยแล้ว กรุณาเข้าแอป EZ WAY ในวันถัดไปเพื่อยืนยันการนำเข้า หากไม่มีรายการให้ยืนยัน กรุณาติดต่อเจ้าหน้าที่" },
-  { zh: "您的貨物已準備集運倉出倉", th: "พัสดุออกจากประเทศไทยแล้ว กรุณาเข้าแอป EZ WAY ในวันถัดไปเพื่อยืนยันการนำเข้า หากไม่มีรายการให้ยืนยัน กรุณาติดต่อเจ้าหน้าที่" },
-  { zh: "已經打印好地址面單", th: "พิมพ์ใบปะหน้าที่อยู่เรียบร้อยแล้ว" },
-  { zh: "您已下單成功", th: "สร้างออเดอร์การจัดส่งเรียบร้อย" },
-  { zh: "Delivered", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
-  { zh: "Out for delivery", th: "อยู่ระหว่างจัดส่ง" },
+  { zh: "出倉處理", th: "กำลังดำเนินการนำสินค้าออกจากคลัง" },
+  { zh: "連線收單建檔", th: "ระบบศุลกากรรับและบันทึกข้อมูลเรียบร้อยแล้ว" },
+  // ขนส่งปลายทาง
+  { zh: "已集貨", th: "พัสดุอยู่ศูนย์คัดแยกพัสดุ" },
   { zh: "Shipment with Courier", th: "พัสดุอยู่ศูนย์คัดแยกพัสดุ" },
-  { zh: "Export customs clearance success", th: "พัสดุอยู่ระหว่างการเดินพิธีการศุลกากรในประเทศปลายทาง" },
-  { zh: "Pickup", th: "พัสดุของคุณออกคลัง เพื่อเตรียมส่งไปยังสนามบินแล้ว" },
-  { zh: "Order", th: "สร้างออเดอร์การจัดส่งเรียบร้อย" }
+  { zh: "配送中", th: "อยู่ระหว่างจัดส่ง" },
+  { zh: "Out for delivery", th: "อยู่ระหว่างจัดส่ง" },
+  { zh: "順利送達", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
+  { zh: "配完", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
+  { zh: "簽收人：已簽收", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
+  { zh: "簽收", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
+  { zh: "Delivered", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" }
 ];
 const GROUPS=["ขนส่งปลายทาง","ศุลกากรประเทศปลายทาง","คลังสินค้าต้นทาง"];
 const STAGES=["คลังสินค้าต้นทาง","ศุลกากรประเทศปลายทาง","ขนส่งปลายทาง","พัสดุถึงผู้รับ"];
@@ -44,7 +45,7 @@ function icon(name){const t=document.createElement('template');t.innerHTML=`<svg
 const $=id=>document.getElementById(id); const local=location.protocol==='file:'; const demoEnabled=local||new URLSearchParams(location.search).get('demo')==='1'; $('demoBtn').hidden=!demoEnabled;
 const norm=s=>String(s??'').replace(/\s+/g,' ').trim();
 const ordered=[...STATUS_MAP].sort((a,b)=>b.zh.length-a.zh.length);
-function translate(raw){const s=norm(raw);if(!s)return null;const candidates=[s,...Array.from(s.matchAll(/[（(]([^）)]+)[）)]/g),x=>norm(x[1]))];for(const c of candidates){const m=ordered.find(x=>norm(x.zh).toLowerCase()===c.toLowerCase()||norm(x.th)===c);if(m)return m.th;}for(const c of candidates){const m=ordered.find(x=>/[\u3400-\u9fff]/.test(x.zh)&&c.includes(x.zh));if(m)return m.th;}return null;}
+function translate(raw){const s=norm(raw);if(!s)return null;const candidates=[s,...Array.from(s.matchAll(/[（(]([^）)]+)[）)]/g),x=>norm(x[1]))];for(const c of candidates){const m=ordered.find(x=>norm(x.zh).toLowerCase()===c.toLowerCase()||norm(x.th)===c);if(m)return m.th;}return null;}
 function category(th){if(!th)return {group:'สถานะอื่น ๆ',stage:-1,tone:'unknown'};if(th.includes('พัสดุถึงผู้รับเรียบร้อยแล้ว'))return {group:GROUPS[0],stage:3,tone:'ok'};if(th.includes('อยู่ระหว่างจัดส่ง')||th.includes('ศูนย์คัดแยก'))return {group:GROUPS[0],stage:2,tone:''};if(th.includes('ข้อมูลที่ใช้เดินพิธีการไม่สอดคล้องกัน'))return {group:GROUPS[1],stage:1,tone:'bad'};if(th.includes('EZ WAY'))return {group:GROUPS[1],stage:1,tone:'warn'};if(th.includes('ศุลกากร')||th.includes('กำลังดำเนินการนำสินค้าออกจากคลัง'))return {group:GROUPS[1],stage:1,tone:''};return {group:GROUPS[2],stage:0,tone:th.includes('EZ WAY')?'warn':''};}
 function pick(o,keys){for(const k of keys){if(o?.[k]!=null&&String(o[k]).trim()!=='')return o[k];}return '';}
 function status(o){return pick(o,['status_zh','status_cn','status','status_text','statusText','latest_status_zh','latest_status_cn','latest_status','latestStatus','desc_zh','description_zh','description','remark','remark_zh','message','state','event']);}
@@ -71,7 +72,7 @@ GROUPS.forEach(name=>{events.filter(e=>e.group===name).forEach(e=>{
  tr.append(tdTime,tdStatus);groups.append(tr);
 });});$('result').hidden=false;requestAnimationFrame(()=>{if(innerWidth<=650)$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});}
 function notice(text,type=''){const el=$('notice');el.hidden=!text;el.className='notice '+type;el.replaceChildren();if(text){if(type==='loading'){const s=make('span','spinner');s.setAttribute('aria-hidden','true');el.append(s);}el.append(document.createTextNode(text));if(type==='error')requestAnimationFrame(()=>el.scrollIntoView({block:'nearest'}));}}
-let busy=false;const demoEvents=[{time:'2026-12-08 16:48:14',status:'您的貨物已裝車前往機場'},{time:'2026-12-08 16:01:17',status:'已經打印好地址面單'},{time:'2026-12-08 13:48:42',status:'Order'}];
+let busy=false;const demoEvents=[{time:'2026-12-08 16:48:14',status:'您的貨物已裝車前往機場'},{time:'2026-12-08 16:01:17',status:'您的貨物已準備集運倉出倉'},{time:'2026-12-08 13:48:42',status:'Order'}];
 $('demoBtn').addEventListener('click',()=>{if(busy)return;$('no').value='WM123456789';notice('');render('WM123456789',eventsFrom(demoEvents),true);});
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const no=$('no').value.trim();$('result').hidden=true;if(!no||/[\s,;，；]/.test(no)){notice('กรุณากรอกหมายเลขพัสดุเพียง 1 หมายเลข โดยไม่เว้นวรรคหรือคั่นด้วยเครื่องหมาย','error');return;}busy=true;const submitButton=$('btn');const oldButton=submitButton.innerHTML;submitButton.disabled=true;submitButton.textContent='กำลังค้นหา…';notice('กำลังค้นหาข้อมูลพัสดุ…','loading');const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),25000);try{const base=local?'https://weiming-th-tracking.onrender.com':'';const res=await fetch(`${base}/api/track?no=${encodeURIComponent(no)}`,{cache:'no-store',signal:ctrl.signal});if(res.status===404){notice('ไม่พบข้อมูลพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const events=eventsFrom(data);if(!events.length){const raw=Array.isArray(data)?data:data?.events??data?.history;const hasRaw=Array.isArray(raw)?raw.length>0:!!raw&&typeof raw==='object';notice(hasRaw?'ยังไม่มีข้อมูลสถานะภาษาไทยที่สามารถแสดงได้':'ไม่พบข้อมูลสถานะพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}notice('');render(no,events,false);}catch(err){notice(err.name==='AbortError'?'ระบบใช้เวลาตอบกลับนาน กรุณาลองใหม่อีกครั้ง':local?'ไม่สามารถเชื่อมต่อ API จากไฟล์ในเครื่องได้ กรุณาทดสอบบนเว็บไซต์จริง หรือใช้ปุ่มทดลองดูผลการค้นหา':'ไม่สามารถเชื่อมต่อระบบติดตามพัสดุได้ กรุณาลองใหม่อีกครั้ง','error');}finally{clearTimeout(timeout);busy=false;submitButton.disabled=false;submitButton.innerHTML=oldButton;}});
 </script></body></html>

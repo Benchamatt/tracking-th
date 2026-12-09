@@ -45,10 +45,24 @@ function icon(name){const t=document.createElement('template');t.innerHTML=`<svg
 const $=id=>document.getElementById(id); const local=location.protocol==='file:'; const demoEnabled=local||new URLSearchParams(location.search).get('demo')==='1'; $('demoBtn').hidden=!demoEnabled;
 const norm=s=>String(s??'').replace(/\s+/g,' ').trim();
 const ordered=[...STATUS_MAP].sort((a,b)=>b.zh.length-a.zh.length);
-function translate(raw){const s=norm(raw);if(!s)return null;const candidates=[s,...Array.from(s.matchAll(/[（(]([^）)]+)[）)]/g),x=>norm(x[1]))];for(const c of candidates){const m=ordered.find(x=>norm(x.zh).toLowerCase()===c.toLowerCase()||norm(x.th)===c);if(m)return m.th;}return null;}
+// Match approved statuses in compound carrier messages, not arbitrary substrings.
+const STATUS_ALIASES = new Map([
+  ['您的貨物已準備從集運倉出倉', '您的貨物已準備集運倉出倉']
+]);
+function translate(raw){
+  const s=norm(raw).normalize('NFKC'); if(!s)return null;
+  const exact=c=>{const key=STATUS_ALIASES.get(c)||c;return ordered.find(x=>norm(x.zh).normalize('NFKC').toLowerCase()===key.toLowerCase()||norm(x.th).normalize('NFKC')===key);};
+  const direct=exact(s);if(direct)return direct.th;
+  // Preserve complete phrases (including the signed-by colon), then inspect carrier segments.
+  const segments=s.split(/(?:-\s*>|→|[\-－—，,。！!；;\n（）()])/u).map(norm).filter(Boolean);
+  for(let i=segments.length-1;i>=0;i--){const m=exact(segments[i]);if(m)return m.th;}
+  // A colon may introduce a detail, but do not match arbitrary substrings or unknown statuses.
+  for(let i=segments.length-1;i>=0;i--){const m=exact(norm(segments[i].split(/[:：]/u)[0]));if(m)return m.th;}
+  return null;
+}
 function category(th){if(!th)return {group:'สถานะอื่น ๆ',stage:-1,tone:'unknown'};if(th.includes('พัสดุถึงผู้รับเรียบร้อยแล้ว'))return {group:GROUPS[0],stage:3,tone:'ok'};if(th.includes('อยู่ระหว่างจัดส่ง')||th.includes('ศูนย์คัดแยก'))return {group:GROUPS[0],stage:2,tone:''};if(th.includes('ข้อมูลที่ใช้เดินพิธีการไม่สอดคล้องกัน'))return {group:GROUPS[1],stage:1,tone:'bad'};if(th.includes('EZ WAY'))return {group:GROUPS[1],stage:1,tone:'warn'};if(th.includes('ศุลกากร')||th.includes('กำลังดำเนินการนำสินค้าออกจากคลัง'))return {group:GROUPS[1],stage:1,tone:''};return {group:GROUPS[2],stage:0,tone:th.includes('EZ WAY')?'warn':''};}
 function pick(o,keys){for(const k of keys){if(o?.[k]!=null&&String(o[k]).trim()!=='')return o[k];}return '';}
-function status(o){return pick(o,['status_zh','status_cn','status','status_text','statusText','latest_status_zh','latest_status_cn','latest_status','latestStatus','desc_zh','description_zh','description','remark','remark_zh','message','state','event']);}
+function status(o){const keys=['status_zh','status_cn','status','status_text','statusText','latest_status_zh','latest_status_cn','latest_status','latestStatus','desc_zh','description_zh','description','remark','remark_zh','message','state','event'];for(const k of keys){if(o?.[k]!=null&&translate(o[k]))return o[k];}return ''; }
 function time(o){return pick(o,['time','datetime','dateTime','date_time','timestamp']);}
 function timestamp(v){if(typeof v==='number')return v<1e12?v*1000:v;const s=norm(v);if(!s)return -Infinity;const m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/);const t=m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)):Date.parse(s);return Number.isFinite(t)?t:-Infinity;}
 function showTime(v){if(v===''||v==null)return 'ไม่ระบุเวลา';if(typeof v==='number'){const t=timestamp(v);return Number.isFinite(t)?new Intl.DateTimeFormat('th-TH-u-ca-gregory',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'}).format(t):String(v);}return String(v);}
@@ -72,7 +86,7 @@ GROUPS.forEach(name=>{events.filter(e=>e.group===name).forEach(e=>{
  tr.append(tdTime,tdStatus);groups.append(tr);
 });});$('result').hidden=false;requestAnimationFrame(()=>{if(innerWidth<=650)$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});}
 function notice(text,type=''){const el=$('notice');el.hidden=!text;el.className='notice '+type;el.replaceChildren();if(text){if(type==='loading'){const s=make('span','spinner');s.setAttribute('aria-hidden','true');el.append(s);}el.append(document.createTextNode(text));if(type==='error')requestAnimationFrame(()=>el.scrollIntoView({block:'nearest'}));}}
-let busy=false;const demoEvents=[{time:'2026-12-08 16:48:14',status:'您的貨物已裝車前往機場'},{time:'2026-12-08 16:01:17',status:'您的貨物已準備集運倉出倉'},{time:'2026-12-08 13:48:42',status:'Order'}];
+let busy=false;const demoEvents=STATUS_MAP.map((m,i)=>({time:'2026-12-'+String(1+Math.floor(i/3)).padStart(2,'0')+' '+String(9+i%3).padStart(2,'0')+':00:00',status:m.zh}));
 $('demoBtn').addEventListener('click',()=>{if(busy)return;$('no').value='WM123456789';notice('');render('WM123456789',eventsFrom(demoEvents),true);});
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const no=$('no').value.trim();$('result').hidden=true;if(!no||/[\s,;，；]/.test(no)){notice('กรุณากรอกหมายเลขพัสดุเพียง 1 หมายเลข โดยไม่เว้นวรรคหรือคั่นด้วยเครื่องหมาย','error');return;}busy=true;const submitButton=$('btn');const oldButton=submitButton.innerHTML;submitButton.disabled=true;submitButton.textContent='กำลังค้นหา…';notice('กำลังค้นหาข้อมูลพัสดุ…','loading');const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),25000);try{const base=local?'https://weiming-th-tracking.onrender.com':'';const res=await fetch(`${base}/api/track?no=${encodeURIComponent(no)}`,{cache:'no-store',signal:ctrl.signal});if(res.status===404){notice('ไม่พบข้อมูลพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const events=eventsFrom(data);if(!events.length){const raw=Array.isArray(data)?data:data?.events??data?.history;const hasRaw=Array.isArray(raw)?raw.length>0:!!raw&&typeof raw==='object';notice(hasRaw?'ยังไม่มีข้อมูลสถานะภาษาไทยที่สามารถแสดงได้':'ไม่พบข้อมูลสถานะพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}notice('');render(no,events,false);}catch(err){notice(err.name==='AbortError'?'ระบบใช้เวลาตอบกลับนาน กรุณาลองใหม่อีกครั้ง':local?'ไม่สามารถเชื่อมต่อ API จากไฟล์ในเครื่องได้ กรุณาทดสอบบนเว็บไซต์จริง หรือใช้ปุ่มทดลองดูผลการค้นหา':'ไม่สามารถเชื่อมต่อระบบติดตามพัสดุได้ กรุณาลองใหม่อีกครั้ง','error');}finally{clearTimeout(timeout);busy=false;submitButton.disabled=false;submitButton.innerHTML=oldButton;}});
 </script></body></html>

@@ -12,7 +12,7 @@
 @media(max-width:1000px){body{background:linear-gradient(180deg,#bce5ff,#e5f3fc 400px,#edf7fd)}.artwork{display:none}.hero{height:auto;padding:22px 16px 16px}.hero-content{position:relative;inset:auto;max-width:680px;margin:auto}.heading{position:static;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal;display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;margin-bottom:16px}.heading svg{width:50px;height:50px;flex:none;color:#075cc5}.heading h1{font-size:clamp(23px,4vw,32px);margin:0;line-height:1.3;font-weight:700}.heading p{font-size:13px;line-height:1.55;margin:4px 0 0}.search{position:static;width:100%;background:#fff;border:1px solid #d9e7f5;border-radius:16px;padding:16px;box-shadow:0 6px 20px #2a699a16}.search label{font-size:16px;margin-bottom:9px}.search-row{gap:9px}.search input{height:48px;font-size:16px;padding:0 12px;border-radius:8px}.primary{font-size:16px;flex:0 0 27%;padding:10px 12px;border-radius:8px}.primary svg{width:21px}.hint{font-size:12px;margin:8px 0 0}.wrap{width:calc(100% - 24px);max-width:850px}.panel{border-radius:17px}.panel-head{padding:14px 17px 12px;gap:10px}.panel-head h2{font-size:21px;gap:8px}.panel-head span{font-size:13px;padding:3px 10px}.panel-body{padding:0 15px 17px}.overview{padding:12px;gap:8px;border-radius:9px}.overview-date{font-size:12px;gap:5px;padding-left:10px}.number{font-size:23px}.steps{margin:18px 0 20px}.step{font-size:13px;gap:6px}.step-icon{width:44px;height:44px;border-width:2px}.step:not(:last-child):after{top:21px;height:3px}.history-title{font-size:19px;margin:0 0 9px;gap:8px}.history-table{margin:0;border-radius:9px}.history-table table{font-size:14px}.history-table th,.history-table td{padding:9px 11px}.history-table th:first-child{width:28%}.history-table td+td{padding:9px 11px}}
 @media(max-width:540px){.hero{padding:20px 12px 14px}.heading{gap:9px}.heading svg{width:42px;height:42px}.search-row{flex-direction:column}.primary{min-height:46px;flex:auto}.wrap{width:calc(100% - 20px)}.overview{align-items:flex-start;flex-direction:column}.overview-date{border-left:0;padding-left:0;justify-content:flex-start;font-size:12px}.step{font-size:11px;padding:0 2px}.step-icon{width:38px;height:38px}.step:not(:last-child):after{top:18px}.history-table th:first-child{width:34%}.history-table table{font-size:13px}.history-table th,.history-table td,.history-table td+td{padding:8px 8px}.history-table td{overflow-wrap:anywhere}.panel-body{padding:0 11px 14px}}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
-</style></head><body><div class="artwork" aria-hidden="true"></div><header class="hero"><div class="hero-content"><div class="heading"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 22 3l18 9v12M4 12v23l18 10 7-4M4 12l18 10 18-10M22 22v23M13 8l18 10"/><circle cx="34" cy="30" r="8"/><path d="m40 36 6 6"/></svg><div><h1>ติดตามสถานะพัสดุ</h1><p>ตรวจสอบสถานะพัสดุระหว่างประเทศกับ Weiming Express</p></div></div><form class="search" id="form"><label for="no">หมายเลขพัสดุ (Tracking Number)</label><div class="search-row"><input id="no" name="no" placeholder="กรอกหมายเลขพัสดุของคุณ...." autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required><button class="primary" id="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>ค้นหาพัสดุ</button></div><p class="hint">กรุณากรอกหมายเลขพัสดุทีละ 1 หมายเลข</p></form></div></header><main class="wrap"><button type="button" id="demoBtn" class="demo" hidden>ทดลองดูผลการค้นหา (ข้อมูลตัวอย่าง)</button><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section class="panel" id="result" hidden aria-label="ผลการค้นหา"><div class="panel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1" fill="white"/><path d="M8 11h8M8 15h8M8 18h5"/></svg>ผลการค้นหา</h2><span>1 รายการ</span></div><div class="panel-body"><p id="demoTag" class="demo-tag" hidden>ข้อมูลตัวอย่างสำหรับทดสอบหน้าจอ ไม่ใช่สถานะพัสดุจริง</p><div class="overview"><div class="overview-id"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><div class="number" id="number" aria-label="หมายเลขพัสดุ"></div></div><div class="overview-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>วันที่อัปเดตล่าสุด</span><span class="date" id="date"></span></div></div><ol class="steps" id="steps" aria-label="ขั้นตอนการจัดส่ง"></ol><h3 class="history-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 8h8M9 12h8M9 16h8M6 8h.01M6 12h.01M6 16h.01"/></svg>ประวัติการขนส่ง</h3><div class="history-table"><table aria-label="ประวัติการขนส่ง"><thead><tr><th scope="col">วันที่และเวลา</th><th scope="col">สถานะ</th></tr></thead><tbody id="groups"></tbody></table></div></div></section></main><script>
+</style></head><body><div class="artwork" aria-hidden="true"></div><header class="hero"><div class="hero-content"><div class="heading"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 22 3l18 9v12M4 12v23l18 10 7-4M4 12l18 10 18-10M22 22v23M13 8l18 10"/><circle cx="34" cy="30" r="8"/><path d="m40 36 6 6"/></svg><div><h1>ติดตามสถานะพัสดุ</h1><p>ตรวจสอบสถานะพัสดุระหว่างประเทศกับ Weiming Express</p></div></div><form class="search" id="form"><label for="no">หมายเลขพัสดุ (Tracking Number)</label><div class="search-row"><input id="no" name="no" placeholder="กรอกหมายเลขพัสดุของคุณ...." autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required><button class="primary" id="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>ค้นหาพัสดุ</button></div><p class="hint">กรุณากรอกหมายเลขพัสดุทีละ 1 หมายเลข</p></form></div></header><main class="wrap"><button type="button" id="demoBtn" class="demo" hidden>ทดลองดูผลการค้นหา (ข้อมูลตัวอย่าง)</button><button type="button" id="demoHKBtn" class="demo" hidden>ทดลองดูผลการค้นหาฮ่องกง (ข้อมูลตัวอย่าง)</button><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section class="panel" id="result" hidden aria-label="ผลการค้นหา"><div class="panel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1" fill="white"/><path d="M8 11h8M8 15h8M8 18h5"/></svg>ผลการค้นหา</h2><span>1 รายการ</span></div><div class="panel-body"><p id="demoTag" class="demo-tag" hidden>ข้อมูลตัวอย่างสำหรับทดสอบหน้าจอ ไม่ใช่สถานะพัสดุจริง</p><div class="overview"><div class="overview-id"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><div class="number" id="number" aria-label="หมายเลขพัสดุ"></div></div><div class="overview-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>วันที่อัปเดตล่าสุด</span><span class="date" id="date"></span></div></div><ol class="steps" id="steps" aria-label="ขั้นตอนการจัดส่ง"></ol><h3 class="history-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 8h8M9 12h8M9 16h8M6 8h.01M6 12h.01M6 16h.01"/></svg>ประวัติการขนส่ง</h3><div class="history-table"><table aria-label="ประวัติการขนส่ง"><thead><tr><th scope="col">วันที่และเวลา</th><th scope="col">สถานะ</th></tr></thead><tbody id="groups"></tbody></table></div></div></section></main><script>
 
 const STATUS_MAP = [
   // คลังสินค้าต้นทาง
@@ -37,11 +37,25 @@ const STATUS_MAP = [
   { zh: "簽收", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" },
   { zh: "Delivered", th: "พัสดุถึงผู้รับเรียบร้อยแล้ว" }
 ];
+// HK: use shared Weiming origin scans and the approved SF destination scans.
+// Ordered by specificity: failed/successful delivery before generic courier handover.
+const STATUS_MAP_HK = [
+  ...STATUS_MAP.slice(0,4).map(m=>({...m,stage:0,tone:''})),
+  {zh:'快件派送不成功',th:'การจัดส่งไม่สำเร็จ (รอจัดส่งใหม่)',stage:2,tone:'bad'},
+  {zh:'您的快件已派送成功',th:'จัดส่งพัสดุสำเร็จ',stage:3,tone:'ok'},
+  {zh:'您的快件已派送至本人',th:'จัดส่งพัสดุสำเร็จ',stage:3,tone:'ok'},
+  {zh:'已收取快件',th:'รับพัสดุเข้าระบบขนส่งเรียบร้อย',stage:2,tone:''},
+  {zh:'完成分拣',th:'อยู่ระหว่างการคัดแยกพัสดุ',stage:2,tone:''},
+  {zh:'快件离开',th:'พัสดุออกจากศูนย์คัดแยก',stage:2,tone:''},
+  {zh:'快件到达',th:'พัสดุถึงสาขาปลายทาง',stage:2,tone:''},
+  {zh:'我们正在为您的快件分配最合适的快递员',th:'อยู่ระหว่างการจัดเตรียมนำส่ง',stage:2,tone:''},
+  {zh:'快件交给',th:'อยู่ระหว่างการจัดส่งพัสดุ',stage:2,tone:''}
+];
 const GROUPS=["ขนส่งปลายทาง","ศุลกากรประเทศปลายทาง","คลังสินค้าต้นทาง"];
 const STAGES=["คลังสินค้าต้นทาง","ศุลกากรประเทศปลายทาง","ขนส่งปลายทาง","พัสดุถึงผู้รับ"];
 const paths={warehouse:'<path d="M3 10 12 4l9 6v10H3zM8 20v-8h8v8M8 15h8M12 12v8"/>',customs:'<path d="M5 21v-3a7 7 0 0 1 14 0v3M9 13l3 4 3-4M6 5l6-2 6 2-2 4H8z"/><circle cx="12" cy="10" r="3"/>',truck:'<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/>',check:'<path d="m5 12 5 5L20 7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',alert:'<path d="M12 3 2 21h20zM12 9v5M12 17h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>'};
 function icon(name){const t=document.createElement('template');t.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;return t.content.firstChild;}
-const $=id=>document.getElementById(id); const local=location.protocol==='file:'; const demoEnabled=local||new URLSearchParams(location.search).get('demo')==='1'; $('demoBtn').hidden=!demoEnabled;
+const $=id=>document.getElementById(id); const local=location.protocol==='file:'; const demoEnabled=local||new URLSearchParams(location.search).get('demo')==='1'; $('demoBtn').hidden=!demoEnabled; $('demoHKBtn').hidden=!demoEnabled;
 const norm=s=>String(s??'').replace(/\s+/g,' ').trim();
 const ordered=[...STATUS_MAP].sort((a,b)=>b.zh.length-a.zh.length);
 // Match approved statuses in compound carrier messages, not arbitrary substrings.
@@ -69,7 +83,7 @@ function translate(raw){
 function category(th){if(!th)return {group:'สถานะอื่น ๆ',stage:-1,tone:'unknown'};if(th.includes('พัสดุถึงผู้รับเรียบร้อยแล้ว'))return {group:GROUPS[0],stage:3,tone:'ok'};if(th.includes('อยู่ระหว่างจัดส่ง')||th.includes('ศูนย์คัดแยก'))return {group:GROUPS[0],stage:2,tone:''};if(th.includes('ข้อมูลที่ใช้เดินพิธีการไม่สอดคล้องกัน'))return {group:GROUPS[1],stage:1,tone:'bad'};if(th.includes('EZ WAY'))return {group:GROUPS[1],stage:1,tone:'warn'};if(th.includes('ศุลกากร')||th.includes('กำลังดำเนินการนำสินค้าออกจากคลัง'))return {group:GROUPS[1],stage:1,tone:''};return {group:GROUPS[2],stage:0,tone:th.includes('EZ WAY')?'warn':''};}
 function pick(o,keys){for(const k of keys){if(o?.[k]!=null&&String(o[k]).trim()!=='')return o[k];}return '';}
 // Read event-level status fields before any shipment-level summary.
-const EVENT_STATUS_KEYS=['status_zh','status_cn','statusZh','statusCn','status','status_text','statusText','desc_zh','description_zh','descriptionZh','description','remark','remark_zh','remarkZh','message','state','event','raw_status','rawStatus','status_detail','statusDetail','detail','desc','content','event_description','eventDescription','trackContent','trackStatus','track_status','acceptStation','context'];
+const EVENT_STATUS_KEYS=['status_zh','status_cn','statusZh','statusCn','status','status_text','statusText','desc_zh','description_zh','descriptionZh','description','remark','remark_zh','remarkZh','message','state','event','raw_status','rawStatus','status_detail','statusDetail','detail','desc','content','event_description','eventDescription','trackContent','trackStatus','track_status','acceptStation','context','routeRemark','route_remark','routeDescription','route_description','routeStatus','route_status'];
 const SORTING_TH='พัสดุอยู่ศูนย์คัดแยกพัสดุ';
 function status(o){
   const values=EVENT_STATUS_KEYS.map(k=>o?.[k]).filter(v=>typeof v==='string');
@@ -80,7 +94,7 @@ function status(o){
   for(const k of ['latest_status_zh','latest_status_cn','latest_status','latestStatus']){if(o?.[k]!=null&&translate(o[k]))return o[k];}
   return '';
 }
-function time(o){return pick(o,['time','datetime','dateTime','date_time','timestamp']);}
+function time(o){return pick(o,['time','datetime','dateTime','date_time','timestamp','acceptTime','accept_time','eventTime','event_time','scanTime','scan_time']);}
 function timestamp(v){if(typeof v==='number')return v<1e12?v*1000:v;const s=norm(v);if(!s)return -Infinity;const m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/);const t=m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)):Date.parse(s);return Number.isFinite(t)?t:-Infinity;}
 function showTime(v){if(v===''||v==null)return 'ไม่ระบุเวลา';if(typeof v==='number'){const t=timestamp(v);return Number.isFinite(t)?new Intl.DateTimeFormat('th-TH-u-ca-gregory',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'}).format(t):String(v);}return String(v);}
 function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
@@ -88,12 +102,44 @@ function rawEvents(data){
   if(Array.isArray(data))return data;
   if(!data||typeof data!=='object')return [];
   const out=[];
-  for(const x of [data.events,data.history,data.data?.events,data.data?.history]){
+  for(const x of [data.events,data.history,data.data?.events,data.data?.history,data.routes,data.data?.routes,data.routeList,data.data?.routeList]){
     if(Array.isArray(x))out.push(...x);
     else if(x&&typeof x==='object')out.push(x);
   }
   if(Array.isArray(data.data))out.push(...data.data);
   return out;
+}
+// This is a frontend adapter, not an SF API client. The existing backend must supply events.
+function hkNorm(v){return norm(v).normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/gu,'');}
+function hkFields(o){return [...EVENT_STATUS_KEYS,'latest_status_zh','latest_status_cn','latest_status','latestStatus'].map(k=>o?.[k]).filter(v=>typeof v==='string').map(hkNorm);}
+function hkMatch(values,includeOrigin=true){
+  const sf=STATUS_MAP_HK.slice(4).find(m=>values.some(v=>v===m.th||v.includes(m.zh)));
+  if(sf)return sf;
+  if(!includeOrigin)return null;
+  // Reuse the existing shared origin translator and its alias rules.
+  return STATUS_MAP_HK.slice(0,4).find(m=>values.some(v=>translate(v)===m.th))||null;
+}
+function detectRoute(data){
+  // Prefer destination metadata from the backend; do not guess based on numeric waybill format.
+  const roots=[data,data?.data,data?.shipment,data?.data?.shipment].filter(x=>x&&typeof x==='object'&&!Array.isArray(x));
+  const routeKeys=['destination','destinationCountry','destination_country','destinationRegion','destination_region','destinationCode','destination_code','destinationCountryCode','destination_country_code','route','region','country','countryCode'];
+  for(const root of roots){for(const k of routeKeys){
+    const value=root[k];const v=hkNorm(typeof value==='object'?value?.code??value?.name??'':value).toLowerCase();
+    if(/^(hk|hkg|hong kong|hongkong|香港|ฮ่องกง|th[-_→ ]+hk)$/.test(v))return 'HK';
+    if(/^(tw|twn|taiwan|台灣|台湾|ไต้หวัน|th[-_→ ]+tw)$/.test(v))return 'TW';
+  }}
+  // Detect SF only from a carrier marker or a distinctive SF scan, not shared origin scans.
+  for(const root of roots){for(const k of ['carrier','carrierCode','carrier_code','provider','serviceProvider']){
+    if(/^(sf|sf express|sfexpress|sf international|sf-international|sf_express|顺丰速运|順豐速運|顺丰|順豐)$/.test(hkNorm(root[k]).toLowerCase()))return 'HK';
+  }}
+  return rawEvents(data).some(e=>hkMatch(hkFields(e),false))?'HK':'TW';
+}
+function eventsFromHK(data){
+  const events=rawEvents(data).filter(e=>e&&typeof e==='object').map((e,i)=>{
+    const m=hkMatch(hkFields(e));
+    return m?{th:m.th,display:m.th,time:time(e),i,group:m.stage===0?GROUPS[2]:GROUPS[0],stage:m.stage,tone:m.tone}:null;
+  }).filter(Boolean).sort((a,b)=>{const ta=timestamp(a.time),tb=timestamp(b.time);return ta===tb?a.i-b.i:ta>tb?-1:1;});
+  const seen=new Set();return events.filter(e=>{if(seen.has(e.th))return false;seen.add(e.th);return true;});
 }
 function eventsFrom(data){
   const events=rawEvents(data)
@@ -104,10 +150,12 @@ function eventsFrom(data){
   const seen=new Set();
   return events.filter(e=>{if(seen.has(e.th))return false;seen.add(e.th);return true;});
 }
-function render(no,events,isDemo){const latest=events[0];$('number').textContent=no;$('date').textContent=showTime(latest.time);$('demoTag').hidden=!isDemo;
-const stage=latest.stage;const steps=$('steps');steps.replaceChildren();STAGES.forEach((name,i)=>{const complete=stage===3;const cls=i<stage?'done':i===stage?(complete?'complete':'active '+latest.tone):'';const li=make('li','step '+cls+(complete&&i===2?' final-line':''));if(i===stage)li.setAttribute('aria-current','step');const circle=make('div','step-icon');circle.append(icon(i<stage?'check':['warehouse','customs','truck','check'][i]));li.append(circle,make('span','',name));steps.append(li);});steps.hidden=stage<0;
+function render(no,events,isDemo,route='TW'){const latest=events[0];$('number').textContent=no;$('date').textContent=showTime(latest.time);$('demoTag').hidden=!isDemo;
+const stage=latest.stage;const steps=$('steps');steps.replaceChildren();
+const visibleStages=route==='HK'?[0,2,3]:[0,1,2,3];steps.style.gridTemplateColumns=`repeat(${visibleStages.length},minmax(0,1fr))`;
+visibleStages.forEach(i=>{const complete=stage===3;const cls=i<stage?'done':i===stage?(complete?'complete':'active '+latest.tone):'';const li=make('li','step '+cls+(complete&&i===2?' final-line':''));if(i===stage)li.setAttribute('aria-current','step');const circle=make('div','step-icon');circle.append(icon(i<stage?'check':['warehouse','customs','truck','check'][i]));li.append(circle,make('span','',STAGES[i]));steps.append(li);});steps.hidden=stage<0;
 const groups=$('groups');groups.replaceChildren();
-GROUPS.forEach(name=>{events.filter(e=>e.group===name).forEach(e=>{
+(route==='HK'?[GROUPS[0],GROUPS[2]]:GROUPS).forEach(name=>{events.filter(e=>e.group===name).forEach(e=>{
  const tr=make('tr','event'+(e===latest?' current '+e.tone:''));
  const tdTime=make('td','time',showTime(e.time)); const tdStatus=make('td','text',e.display);
  tr.append(tdTime,tdStatus);groups.append(tr);
@@ -115,5 +163,8 @@ GROUPS.forEach(name=>{events.filter(e=>e.group===name).forEach(e=>{
 function notice(text,type=''){const el=$('notice');el.hidden=!text;el.className='notice '+type;el.replaceChildren();if(text){if(type==='loading'){const s=make('span','spinner');s.setAttribute('aria-hidden','true');el.append(s);}el.append(document.createTextNode(text));if(type==='error')requestAnimationFrame(()=>el.scrollIntoView({block:'nearest'}));}}
 let busy=false;const demoEvents=STATUS_MAP.map((m,i)=>({time:'2026-12-'+String(1+Math.floor(i/3)).padStart(2,'0')+' '+String(9+i%3).padStart(2,'0')+':00:00',status:m.zh}));
 $('demoBtn').addEventListener('click',()=>{if(busy)return;$('no').value='WM123456789';notice('');render('WM123456789',eventsFrom(demoEvents),true);});
-$('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const no=$('no').value.trim();$('result').hidden=true;if(!no||/[\s,;，；]/.test(no)){notice('กรุณากรอกหมายเลขพัสดุเพียง 1 หมายเลข โดยไม่เว้นวรรคหรือคั่นด้วยเครื่องหมาย','error');return;}busy=true;const submitButton=$('btn');const oldButton=submitButton.innerHTML;submitButton.disabled=true;submitButton.textContent='กำลังค้นหา…';notice('กำลังค้นหาข้อมูลพัสดุ…','loading');const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),25000);try{const base=local?'https://weiming-th-tracking.onrender.com':'';const res=await fetch(`${base}/api/track?no=${encodeURIComponent(no)}`,{cache:'no-store',signal:ctrl.signal});if(res.status===404){notice('ไม่พบข้อมูลพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const events=eventsFrom(data);if(new URLSearchParams(location.search).get('debug')==='1'){const raw=rawEvents(data);console.log('[Weiming debug] API response (local console only):',data);console.table((Array.isArray(raw)?raw:[raw]).filter(e=>e&&typeof e==='object').map(e=>({time:time(e),selected:status(e),translated:translate(status(e)),sortingInResponse:Object.values(e).some(v=>typeof v==='string'&&sortingToken(v))})));console.log('[Weiming debug] rendered statuses:',events.map(e=>({time:e.time,status:e.th})));}if(!events.length){const raw=rawEvents(data);const hasRaw=raw.length>0;notice(hasRaw?'ยังไม่มีข้อมูลสถานะภาษาไทยที่สามารถแสดงได้':'ไม่พบข้อมูลสถานะพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}notice('');render(no,events,false);}catch(err){notice(err.name==='AbortError'?'ระบบใช้เวลาตอบกลับนาน กรุณาลองใหม่อีกครั้ง':local?'ไม่สามารถเชื่อมต่อ API จากไฟล์ในเครื่องได้ กรุณาทดสอบบนเว็บไซต์จริง หรือใช้ปุ่มทดลองดูผลการค้นหา':'ไม่สามารถเชื่อมต่อระบบติดตามพัสดุได้ กรุณาลองใหม่อีกครั้ง','error');}finally{clearTimeout(timeout);busy=false;submitButton.disabled=false;submitButton.innerHTML=oldButton;}});
+$('demoHKBtn').addEventListener('click',()=>{if(busy)return;const demo={destination:'HK',events:STATUS_MAP_HK.filter((m,i)=>i!==1&&m.tone!=='bad').map((m,i)=>({time:'2026-12-'+String(1+Math.floor(i/3)).padStart(2,'0')+' '+String(9+i%3).padStart(2,'0')+':00:00',status:m.zh}))};
+// Arrange the sample by transport progress, not dictionary matching priority.
+demo.events.sort((a,b)=>{const rank=e=>{const m=hkMatch([e.status]);return m.stage===3?99:m.stage===0?0:STATUS_MAP_HK.indexOf(m);};return rank(a)-rank(b);});demo.events.forEach((e,i)=>{e.time='2026-12-14 '+String(8+i).padStart(2,'0')+':00:00';});$('no').value='SF-DEMO';notice('');render('SF-DEMO',eventsFromHK(demo),true,'HK');});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const no=$('no').value.trim();$('result').hidden=true;if(!no||/[\s,;，；]/.test(no)){notice('กรุณากรอกหมายเลขพัสดุเพียง 1 หมายเลข โดยไม่เว้นวรรคหรือคั่นด้วยเครื่องหมาย','error');return;}busy=true;const submitButton=$('btn');const oldButton=submitButton.innerHTML;submitButton.disabled=true;submitButton.textContent='กำลังค้นหา…';notice('กำลังค้นหาข้อมูลพัสดุ…','loading');const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),25000);try{const base=local?'https://weiming-th-tracking.onrender.com':'';const res=await fetch(`${base}/api/track?no=${encodeURIComponent(no)}`,{cache:'no-store',signal:ctrl.signal});if(res.status===404){notice('ไม่พบข้อมูลพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();const route=detectRoute(data);const events=route==='HK'?eventsFromHK(data):eventsFrom(data);if(new URLSearchParams(location.search).get('debug')==='1'){const raw=rawEvents(data);console.log('[Weiming debug] API response (local console only):',data);console.table((Array.isArray(raw)?raw:[raw]).filter(e=>e&&typeof e==='object').map(e=>({time:time(e),selected:route==='HK'?hkMatch(hkFields(e))?.zh:status(e),translated:route==='HK'?hkMatch(hkFields(e))?.th:translate(status(e)),sortingInResponse:Object.values(e).some(v=>typeof v==='string'&&sortingToken(v))})));console.log('[Weiming debug] rendered statuses:',events.map(e=>({time:e.time,status:e.th})));}if(!events.length){const raw=rawEvents(data);const hasRaw=raw.length>0;notice(hasRaw?'ยังไม่มีข้อมูลสถานะภาษาไทยที่สามารถแสดงได้':'ไม่พบข้อมูลสถานะพัสดุ กรุณาตรวจสอบหมายเลขอีกครั้ง','error');return;}notice('');render(no,events,false,route);}catch(err){notice(err.name==='AbortError'?'ระบบใช้เวลาตอบกลับนาน กรุณาลองใหม่อีกครั้ง':local?'ไม่สามารถเชื่อมต่อ API จากไฟล์ในเครื่องได้ กรุณาทดสอบบนเว็บไซต์จริง หรือใช้ปุ่มทดลองดูผลการค้นหา':'ไม่สามารถเชื่อมต่อระบบติดตามพัสดุได้ กรุณาลองใหม่อีกครั้ง','error');}finally{clearTimeout(timeout);busy=false;submitButton.disabled=false;submitButton.innerHTML=oldButton;}});
 </script></body></html>
